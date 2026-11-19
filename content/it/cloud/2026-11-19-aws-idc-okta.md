@@ -14,7 +14,9 @@ description: "Okta를 AWS IAM Identity Center의 외부 IdP로 연결하고(SAML
 draft: false
 ---
 
-Okta를 AWS IAM Identity Center의 외부 IdP로 연결하고, Okta 그룹으로 Kiro 구독을 배정하기까지의 과정을 정리한다.  
+### Okta를 AWS IAM Identity Center의 외부 IdP로 연결하고, Okta 그룹으로 Kiro 구독을 배정하기까지의 과정을 정리한다.  
+결국 내가 알고자하는 핵심은 Okta 에서 모든 계정을 관리하고, AWS IAM Identity Center(IDC) 로 Okta 에서 관리하는 특정 Group, User를 Sync 하는 것이다. 따라서, AWS IAM Identity Center 에는 Sync된 Okta의 Group, User 정보가 보인다. 그리고 Kiro 등에서는 해당하는 AWS IAM IDC 사용자 및 그룹의 구독을 진행하게 된다.   
+
 - SAML: 로그인(인증)을 Okta가 처리한다.  
 - SCIM: Okta의 사용자와 그룹을 AWS IAM Identity Center로 자동 동기화한다.  
 
