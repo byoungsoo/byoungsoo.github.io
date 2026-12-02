@@ -1,37 +1,72 @@
 {{ define "main" }}
-<div class="category-container">
-  <div class="category-header">
-    <h1>🏷️ Tags</h1>
-    <p>블로그 포스트들을 태그별로 분류한 목록</p>
-  </div>
-  
-  <div class="posts-grid">
-    {{ range .Site.Taxonomies.tags.Alphabetical }}
-    {{ $tag := .Page }}
-    {{ $posts := .Pages }}
-    <div class="post-card">
-      <div class="tag-header">
-        <h3 class="tag-title">
-          <a name="{{ $tag.LinkTitle | lower | urlize }}"></a>
-          <a href="{{ $tag.RelPermalink }}">{{ $tag.LinkTitle | lower }}</a>
-        </h3>
-        <span class="tag-count">{{ len $posts }}개</span>
-      </div>
-      <ul class="tag-posts">
-        {{ range first 5 $posts }}
-        <li class="tag-post-item">
-          <a href="{{ .RelPermalink }}" class="post-title">{{ .Title }}</a>
-          <span class="post-date">{{ .Date.Format "2006.01.02" }}</span>
-        </li>
-        {{ end }}
-        {{ if gt (len $posts) 5 }}
-        <li class="more-posts">
-          <a href="{{ $tag.RelPermalink }}">+ {{ sub (len $posts) 5 }}개 더 보기</a>
-        </li>
-        {{ end }}
-      </ul>
+{{ $tags := .Site.Taxonomies.tags }}
+<section class="page-hero">
+  <div class="page-icon">🏷️</div>
+  <h1>Tags</h1>
+  <p>블로그 포스트들을 태그별로 분류한 목록</p>
+  <span class="page-count">{{ len $tags }}개의 태그</span>
+</section>
+
+<div class="list-container">
+  <div class="tag-toolbar">
+    <label class="tag-search">
+      <i class="fa fa-search" aria-hidden="true"></i>
+      <input type="search" id="tag-search" placeholder="태그 검색 (예: eks, bedrock)" autocomplete="off">
+    </label>
+    <div class="tag-sort" role="group" aria-label="정렬">
+      <button type="button" class="is-active" data-sort="count">글 많은 순</button>
+      <button type="button" data-sort="name">가나다순</button>
     </div>
+  </div>
+
+  <div class="tag-cloud" id="tag-cloud">
+    {{ range $tags.ByCount }}
+    {{ $name := .Page.LinkTitle | lower }}
+    <a href="{{ .Page.RelPermalink }}" class="tag-chip" id="{{ $name | urlize }}" data-name="{{ $name }}" data-count="{{ .Count }}">
+      <span class="tag-chip-name">#{{ $name }}</span>
+      <span class="tag-chip-count">{{ .Count }}</span>
+    </a>
     {{ end }}
   </div>
+  <p class="tag-empty" id="tag-empty" hidden>일치하는 태그가 없습니다.</p>
 </div>
+
+<script>
+(function () {
+  var cloud = document.getElementById('tag-cloud');
+  var chips = Array.prototype.slice.call(cloud.querySelectorAll('.tag-chip'));
+
+  // 예전 앵커 링크(/category/tags/#eks) 호환: 해당 태그 페이지로 이동
+  if (location.hash) {
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.classList.contains('tag-chip')) { location.replace(target.href); return; }
+  }
+
+  var input = document.getElementById('tag-search');
+  var empty = document.getElementById('tag-empty');
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    chips.forEach(function (c) {
+      var hit = !q || c.dataset.name.indexOf(q) !== -1;
+      c.hidden = !hit;
+      if (hit) shown++;
+    });
+    empty.hidden = shown !== 0;
+  });
+
+  document.querySelectorAll('.tag-sort button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tag-sort button').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      var byName = btn.dataset.sort === 'name';
+      chips.sort(function (a, b) {
+        return byName
+          ? a.dataset.name.localeCompare(b.dataset.name, 'ko')
+          : (b.dataset.count - a.dataset.count) || a.dataset.name.localeCompare(b.dataset.name, 'ko');
+      }).forEach(function (c) { cloud.appendChild(c); });
+    });
+  });
+})();
+</script>
 {{ end }}

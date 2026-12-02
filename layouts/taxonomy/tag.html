@@ -1,16 +1,16 @@
 {{ define "main" }}
-<div class="category-container">
-  <div class="category-header">
-    <h1>🏷️ {{ .Title }}</h1>
-    <p>"{{ .Title }}" 태그가 달린 모든 포스트 목록</p>
-  </div>
-  <div class="posts-grid">
-    {{ range .Pages }}
-    <div class="post-card">
-      <a href="{{ .RelPermalink }}" class="post-title">{{ .Title }}</a>
-      <p class="post-date">{{ .Date.Format "2006년 01월 02일" }}</p>
-    </div>
+<section class="page-hero">
+  <div class="eyebrow">Tag</div>
+  <h1>#{{ .Title | lower }}</h1>
+  <p>"{{ .Title | lower }}" 태그가 달린 글 목록</p>
+  <span class="page-count">{{ len .Pages }}개의 글</span>
+</section>
+<div class="list-container">
+  <div class="pcard-grid">
+    {{ range .Pages.ByDate.Reverse }}
+      {{ partial "post-card.html" . }}
     {{ end }}
   </div>
+  <div class="list-footer"><a href="/category/tags/" class="btn-outline-soft">← 전체 태그 보기</a></div>
 </div>
 {{ end }}

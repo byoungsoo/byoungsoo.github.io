@@ -1,0 +1,145 @@
+/* ==========================================================
+   Theme tokens + global typography
+   - 모든 페이지 공통 색상/간격/그림자 정의
+   - Bootstrap 3 가 html{font-size:10px} 이므로 px 단위를 사용
+   ========================================================== */
+:root {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-ring: rgba(37, 99, 235, 0.18);
+
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg: #ffffff;
+  --bg-subtle: #f8fafc;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -10px rgba(15, 23, 42, 0.16);
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+
+body {
+  color: var(--text-2);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+
+::selection { background: var(--accent-ring); }
+
+/* ---------- 공통 섹션/페이지 헤더 ---------- */
+.page-hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 20px 32px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.page-hero p {
+  margin: 0 auto;
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.page-hero .page-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  font-size: 28px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+}
+
+.page-hero .page-count {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+  .page-hero { padding: 40px 16px 24px; }
+  .page-hero h1 { font-size: 28px; }
+}
+
+/* ---------- 공통 버튼 ---------- */
+.btn-primary-soft,
+.btn-outline-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-soft {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
+}
+.btn-primary-soft:hover,
+.btn-primary-soft:focus { color: #fff; background: var(--accent-hover); }
+
+.btn-outline-soft {
+  color: var(--text-2);
+  background: #fff;
+  border: 1px solid var(--border);
+}
+.btn-outline-soft:hover,
+.btn-outline-soft:focus { color: var(--accent); border-color: var(--accent); }

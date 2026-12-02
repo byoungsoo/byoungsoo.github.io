@@ -1,100 +1,67 @@
 {{ define "main" }}
+{{ $pages := .Site.RegularPages }}
 <!-- Hero Section -->
-<section class="hero-section">
-  <div class="hero-content">
-    <h1>🚢</h1>
-    <p>"The more you know, the more you realize you don't know."</p>
-    <div class="hero-quote">
-      
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">🚢 Since 2019 · 공부하고 경험한 것들의 기록</span>
+    <h1 class="hero-title">The more you know,<br><span>the more you realize you don't know.</span></h1>
+    <p class="hero-desc">{{ .Site.Params.description }}</p>
+    <div class="hero-actions">
+      <a href="#recent" class="btn-primary-soft">최근 글 보기 →</a>
+      <a href="/category/it" class="btn-outline-soft">IT 카테고리</a>
     </div>
+    <dl class="hero-stats">
+      <div><dt>포스트</dt><dd>{{ len $pages }}</dd></div>
+      <div><dt>태그</dt><dd>{{ len .Site.Taxonomies.tags }}</dd></div>
+      <div><dt>기록 시작</dt><dd>2019</dd></div>
+    </dl>
   </div>
 </section>
 
 <!-- Categories Section -->
-<section class="categories-section">
-  <div class="section-title">
-    <h2>✨주요 카테고리</h2>
-    <p>다양한 IT 기술 분야의 학습 내용을 정리하고 있습니다</p>
-  </div>
-  
-  <div class="categories-grid">
-    <a href="/category/it/cloud" class="category-card">
-      <span class="category-icon">☁️</span>
-      <h3>Cloud & AWS</h3>
-      <p>클라우드 기술과 AWS 서비스 활용법을 다룹니다</p>
-    </a>
-    
-    <a href="/category/it/k8s" class="category-card">
-      <span class="category-icon">☸️</span>
-      <h3>Kubernetes</h3>
-      <p>쿠버네티스 기술과 컨테이너 오케스트레이션을 학습합니다</p>
-    </a>
-    
-    <a href="/category/it/ml" class="category-card">
-      <span class="category-icon">🤖</span>
-      <h3>ML & Gen AI</h3>
-      <p>MLOps, 머신러닝, 생성형 AI 기술을 탐구합니다</p>
-    </a>
+<section class="home-section home-section--subtle">
+  <div class="home-section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Categories</span>
+      <h2>주요 카테고리</h2>
+      <p>다양한 IT 기술 분야의 학습 내용을 정리하고 있습니다</p>
+    </div>
 
-    <a href="/category/it/solution" class="category-card">
-      <span class="category-icon">🔧</span>
-      <h3>Solutions</h3>
-      <p>다양한 솔루션에 대해 학습합니다</p>
-    </a>
-    
-    <a href="/category/book" class="category-card">
-      <span class="category-icon">📚</span>
-      <h3>독서 기록</h3>
-      <p>개발 및 기술 관련 도서 독서 기록을 남깁니다</p>
-    </a>
+    {{ $cats := slice
+      (dict "url" "/category/it/cloud" "icon" "☁️" "title" "Cloud & AWS" "desc" "클라우드 기술과 AWS 서비스 활용법을 다룹니다" "keys" (slice "cloud"))
+      (dict "url" "/category/it/k8s" "icon" "☸️" "title" "Kubernetes" "desc" "쿠버네티스 기술과 컨테이너 오케스트레이션을 학습합니다" "keys" (slice "k8s"))
+      (dict "url" "/category/it/ml" "icon" "🤖" "title" "ML & Gen AI" "desc" "MLOps, 머신러닝, 생성형 AI 기술을 탐구합니다" "keys" (slice "ml"))
+      (dict "url" "/category/it/solution" "icon" "🔧" "title" "Solutions" "desc" "다양한 솔루션에 대해 학습합니다" "keys" (slice "solution"))
+      (dict "url" "/category/book" "icon" "📚" "title" "독서 기록" "desc" "개발 및 기술 관련 도서 독서 기록을 남깁니다" "keys" (slice "dev" "os"))
+    }}
+    <div class="home-cat-grid">
+      {{ range $cats }}
+      {{ $n := len (where $pages ".Params.categories" "intersect" .keys) }}
+      <a href="{{ .url }}" class="home-cat">
+        <span class="home-cat-icon">{{ .icon }}</span>
+        <span class="home-cat-body">
+          <span class="home-cat-title">{{ .title }}</span>
+          <span class="home-cat-desc">{{ .desc }}</span>
+        </span>
+        <span class="home-cat-count">{{ $n }}</span>
+      </a>
+      {{ end }}
+    </div>
   </div>
 </section>
 
 <!-- Recent Posts Section -->
-<section class="recent-posts">
-  <div class="section-title">
-    <h2>🚀최근 포스트</h2>
-    <p>최근에 작성한 글들을 확인해보세요</p>
-  </div>
-  
-  <div class="posts-preview">
-    {{ range first 6 .Site.RegularPages }}
-      <a href="{{ .RelPermalink }}" class="post-preview-card">
-        <div class="post-preview-title">{{ .Title }}</div>
-        <div class="post-preview-date">{{ .Date.Format "2006년 01월 02일" }}</div>
-        <div class="post-preview-excerpt">
-          {{ .Summary | plainify | truncate 120 }}
-        </div>
-      </a>
-    {{ end }}
-  </div>
-</section>
-
-<!-- Stats Section -->
-<section class="stats-wrapper">
-  <div class="stats-section">
-    <div class="section-title">
-      <h2>📊 블로그 통계</h2>
-      <p>지금까지의 학습 여정을 숫자로 확인해보세요</p>
+<section class="home-section" id="recent">
+  <div class="home-section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Latest</span>
+      <h2>최근 포스트</h2>
+      <p>최근에 작성한 글들을 확인해보세요</p>
     </div>
-    
-    <div class="stats-grid">
-      <div class="stat-item">
-        <span class="stat-number">{{ len .Site.RegularPages }}</span>
-        <div class="stat-label">총 포스트</div>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">{{ len .Site.Taxonomies.categories }}</span>
-        <div class="stat-label">카테고리</div>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">{{ len .Site.Taxonomies.tags }}</span>
-        <div class="stat-label">태그</div>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">2019</span>
-        <div class="stat-label">시작 연도</div>
-      </div>
+    <div class="pcard-grid">
+      {{ range first 6 $pages.ByDate.Reverse }}
+        {{ partial "post-card.html" . }}
+      {{ end }}
     </div>
   </div>
 </section>

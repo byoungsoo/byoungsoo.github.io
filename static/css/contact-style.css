@@ -30,8 +30,8 @@
 
 .form-control:focus {
   background: #fff;
-  border-color: #74b9ff;
-  box-shadow: 0 0 0 3px rgba(116, 185, 255, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
   outline: none;
 }
 
@@ -47,7 +47,7 @@ textarea.form-control {
 
 /* Submit Button */
 .btn {
-  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  background: var(--accent);
   border: none;
   border-radius: 10px;
   padding: 16px 35px;
@@ -57,13 +57,13 @@ textarea.form-control {
   transition: all 0.3s ease;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  box-shadow: 0 4px 15px rgba(116, 185, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
 }
 
 .btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(116, 185, 255, 0.4);
-  background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+  background: var(--accent-hover);
 }
 
 /* Contact Info Styles */
@@ -94,7 +94,7 @@ textarea.form-control {
 }
 
 .address-block li i {
-  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  background: var(--accent);
   color: white;
   width: 45px;
   height: 45px;
@@ -104,7 +104,7 @@ textarea.form-control {
   justify-content: center;
   margin-right: 18px;
   font-size: 18px;
-  box-shadow: 0 4px 15px rgba(116, 185, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
 }
 
 .address-block li span,
@@ -115,7 +115,7 @@ textarea.form-control {
 }
 
 .address-block li a:hover {
-  color: #3498db;
+  color: var(--accent);
 }
 
 /* Social Icons */
@@ -137,18 +137,18 @@ textarea.form-control {
   justify-content: center;
   width: 55px;
   height: 55px;
-  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  background: var(--accent);
   color: white;
   border-radius: 50%;
   transition: all 0.3s ease;
   text-decoration: none;
-  box-shadow: 0 4px 15px rgba(116, 185, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
 }
 
 .social-icons a:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(116, 185, 255, 0.4);
-  background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+  background: var(--accent-hover);
 }
 
 .social-icons i {
@@ -165,7 +165,7 @@ textarea.form-control {
   text-align: center;
   padding: 40px 30px;
   max-width: 100%;
-  background: linear-gradient(135deg, #f8fbff 0%, #f0f7ff 100%);
+  background: var(--accent-soft);
   border: 2px solid #e3f2fd;
 }
 
@@ -181,7 +181,7 @@ textarea.form-control {
 }
 
 .chatbot-card h2 {
-  color: #2c3e50;
+  color: var(--text);
   margin-bottom: 15px;
   font-size: 1.8rem;
 }
@@ -208,7 +208,7 @@ textarea.form-control {
 
 .chatbot-link {
   display: inline-block;
-  color: #0984e3;
+  color: var(--accent-hover);
   text-decoration: none;
   font-weight: 600;
   font-size: 14px;
@@ -217,7 +217,7 @@ textarea.form-control {
 }
 
 .chatbot-link:hover {
-  color: #74b9ff;
+  color: var(--accent);
   transform: translateX(5px);
 }
 
@@ -230,7 +230,7 @@ textarea.form-control {
 }
 
 .card-header h2 {
-  color: #2c3e50;
+  color: var(--text);
   font-size: 1.6rem;
   margin: 0;
 }

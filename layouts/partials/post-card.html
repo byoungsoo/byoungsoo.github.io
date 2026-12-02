@@ -1,0 +1,14 @@
+{{/* 공통 글 카드: 날짜 · 카테고리 / 제목 / 요약 2줄 / 태그 최대 3개 */}}
+<a href="{{ .RelPermalink }}" class="pcard">
+  <div class="pcard-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+    {{ with .Params.categories }}<span class="pcard-dot">·</span><span class="pcard-cat">{{ index . 0 }}</span>{{ end }}
+  </div>
+  <h3 class="pcard-title">{{ .Title }}</h3>
+  <p class="pcard-excerpt">{{ with .Description }}{{ . | plainify }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}</p>
+  {{ with .Params.tags }}
+  <div class="pcard-tags">
+    {{ range first 3 . }}<span class="pcard-tag">#{{ . | lower }}</span>{{ end }}
+  </div>
+  {{ end }}
+</a>

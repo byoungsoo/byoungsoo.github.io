@@ -6,10 +6,10 @@
 /* ===== 코드블록 공통 래퍼 ===== */
 .post-content div.highlight {
   position: relative;
-  margin: 1.8rem 0;
-  border-radius: 8px;
+  margin: 24px 0;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  box-shadow: 0 8px 24px -12px rgba(15,23,42,0.45);
   background: #1e1e1e;
 }
 
@@ -19,27 +19,27 @@
   display: block;
   background: #2d2d2d;
   color: #858585;
-  font-size: 0.72rem;
-  font-family: 'Consolas', monospace;
-  padding: 6px 14px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  padding: 8px 16px;
+  letter-spacing: 0.06em;
   text-transform: lowercase;
   border-bottom: 1px solid #3a3a3a;
-  min-height: 28px;
-  line-height: 1.6;
+  min-height: 34px;
+  line-height: 18px;
 }
 
 /* Copy 버튼 - 작게, 우측 상단 */
 .copy-btn {
   position: absolute;
-  top: 4px;
-  right: 8px;
+  top: 6px;
+  right: 10px;
   background: transparent;
   color: #858585;
   border: 1px solid #3a3a3a;
   border-radius: 4px;
-  padding: 2px 8px;
-  font-size: 0.7rem;
+  padding: 2px 10px;
+  font-size: 12px;
   cursor: pointer;
   transition: all 0.15s;
   z-index: 10;
@@ -60,8 +60,8 @@
 
 /* code 태그 */
 .post-content div.highlight code {
-  font-family: 'Consolas', 'Menlo', 'Monaco', 'Courier New', monospace;
-  font-size: 1.3rem;
+  font-family: var(--font-mono);
+  font-size: 14px;
   line-height: 1.6;
   background: transparent !important;
   color: #d4d4d4;
@@ -80,11 +80,11 @@
 .post-content li > code,
 .post-content li > p code,
 .post-content td code {
-  background: #f0f0f0 !important;
-  color: #e06c75 !important;
+  background: #f1f5f9 !important;
+  color: #be185d !important;
   padding: 2px 6px !important;
-  border-radius: 4px !important;
-  font-size: 0.85em !important;
-  font-family: 'Consolas', monospace !important;
-  border: 1px solid #ddd !important;
+  border-radius: 6px !important;
+  font-size: 0.86em !important;
+  font-family: var(--font-mono) !important;
+  border: 1px solid #e2e8f0 !important;
 }

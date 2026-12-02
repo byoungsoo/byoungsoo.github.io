@@ -1,12 +1,13 @@
 {{ define "main" }}
+<section class="page-hero">
+  <div class="page-icon">📖</div>
+  <h1>독서 기록</h1>
+  <p>My Reading Journey</p>
+</section>
 <div class="reading-container">
-  <div class="reading-header">
-    <h1>📖 독서 기록</h1>
-    <p>My Reading Journey</p>
-  </div>
   
   <div class="books-grid">
-    {{ $books := .Site.Data.books }}
+    {{ $books := hugo.Data.books }}
     {{ if $books }}
       {{ $years := slice }}
       {{ range $year, $_ := $books }}
@@ -35,7 +36,7 @@
     {{ end }}
   </div>
 
-  {{ $books2 := .Site.Data.books }}
+  {{ $books2 := hugo.Data.books }}
   {{ if $books2 }}
     {{ $totalBooks := 0 }}
     {{ range $year, $yearBooks := $books2 }}

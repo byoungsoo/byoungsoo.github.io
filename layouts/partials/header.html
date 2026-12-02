@@ -1,4 +1,5 @@
 <!-- Header Start -->
+{{ $path := .RelPermalink }}
 <header>
 <div class="container">
   <div class="row">
@@ -23,10 +24,10 @@
               <ul class="nav navbar-nav navbar-right">
 
               	<!-- Menu 1-->
-              	<li><a href="/">Home</a></li>
+              	<li class="{{ if eq $path "/" }}active{{ end }}"><a href="/">Home</a></li>
 
               	<!-- Menu 2-->
-              	<li><a href="#">IT</a>
+              	<li class="has-dropdown{{ if or (hasPrefix $path "/category/it") (hasPrefix $path "/it/") }} active{{ end }}"><a href="#">IT</a>
                   <ul class="nav-category">
                      <li><a href="/category/it/cloud">AWS & Cloud</a></li>
                      <li><a href="/category/it/k8s">Kubernetes</a></li>
@@ -39,7 +40,7 @@
                 </li>
 
                 <!-- Menu 3-->
-                <li><a href="/category/book">Book</a>
+                <li class="has-dropdown{{ if or (hasPrefix $path "/category/book") (hasPrefix $path "/book/") }} active{{ end }}"><a href="/category/book">Book</a>
                   <ul class="nav-category">
                      <li><a href="/category/book/dev">Development</a></li>
                      <li><a href="/category/book/os">OS</a></li>
@@ -47,11 +48,18 @@
                 </li>
 
                 <!-- Menu 6-->
-                <li><a href="/category/tags">Tags</a></li>
-                
+                <li class="{{ if or (hasPrefix $path "/category/tags") (hasPrefix $path "/tags") }}active{{ end }}"><a href="/category/tags">Tags</a></li>
+
+                <!-- Menu 8: 외부 프로젝트 링크 -->
+                <li class="has-dropdown"><a href="#">Projects</a>
+                  <ul class="nav-category">
+                     <li><a href="https://bedrock-pulse.bys.digital" target="_blank" rel="noopener noreferrer">Bedrock Pulse</a></li>
+                  </ul>
+                </li>
+
                 <!-- Menu 7-->
-                <li><a href="/category/contact">Contact</a></li>
-       
+                <li class="{{ if hasPrefix $path "/category/contact" }}active{{ end }}"><a href="/category/contact">Contact</a></li>
+
               </ul>
             </div><!-- /.navbar-collapse -->
           </div><!-- /.container-fluid -->

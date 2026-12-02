@@ -1,26 +1,67 @@
 {{ define "main" }}
-<div class="post-container">
+{{ $toc := .TableOfContents }}
+{{ $hasToc := ge (len (findRE "<li>" $toc)) 3 }}
+{{ $minutes := math.Max 1 (math.Ceil (div (float (countrunes .Plain)) 500)) }}
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+
+<div class="post-container{{ if $hasToc }} has-toc{{ end }}">
   <div class="post-header">
+    {{ with .Params.categories }}
+      {{ $c := index . 0 }}
+      {{ $catPage := or (site.GetPage (printf "/category/it/%s" $c)) (site.GetPage (printf "/category/book/%s" $c)) }}
+      {{ with $catPage }}<a class="post-category" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}<span class="post-category">{{ $c }}</span>{{ end }}
+    {{ end }}
     <h1 class="post-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="post-desc">{{ . }}</p>{{ end }}
     <div class="post-meta">
-      <span>By <span class="post-author">{{ .Params.author }}</span></span>
-      <span class="post-date">{{ .Date.Format "2006년 01월 02일" }}</span>
+      <span class="post-author">{{ with .Params.author }}{{ . }}{{ else }}{{ site.Params.author }}{{ end }}</span>
+      <span class="post-meta-dot">·</span>
+      <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 01월 02일" }}</time>
+      <span class="post-meta-dot">·</span>
+      <span class="post-reading">{{ $minutes }}분 읽기</span>
     </div>
     {{ with .GetTerms "tags" }}
     <div class="post-tags">
       {{ range . }}
-        <a href="{{ .RelPermalink }}" class="post-tag">{{ .LinkTitle }}</a>
+        <a href="{{ .RelPermalink }}" class="post-tag">#{{ .LinkTitle | lower }}</a>
       {{ end }}
     </div>
     {{ end }}
   </div>
-  <div class="post-content">
-    {{ .Content }}
+
+  <div class="post-layout">
+    {{ if $hasToc }}
+    <aside class="post-toc-wrap">
+      <details class="post-toc" id="post-toc" open>
+        <summary>목차</summary>
+        {{ $toc }}
+      </details>
+    </aside>
+    {{ end }}
+
+    <article class="post-content">
+      {{ .Content }}
+    </article>
   </div>
-  <div class="post-navigation">
-    <a href="javascript:history.back()" class="back-to-blog">← 뒤로 가기</a>
-  </div>
+
+  <nav class="post-pager">
+    {{ with .PrevInSection }}
+    <a href="{{ .RelPermalink }}" class="post-pager-item prev">
+      <span class="post-pager-label">← 이전 글</span>
+      <span class="post-pager-title">{{ .Title }}</span>
+    </a>
+    {{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}
+    <a href="{{ .RelPermalink }}" class="post-pager-item next">
+      <span class="post-pager-label">다음 글 →</span>
+      <span class="post-pager-title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </nav>
 </div>
+
+<button type="button" class="back-to-top" id="back-to-top" aria-label="맨 위로">↑</button>
+
 <script>
   document.querySelectorAll('.post-content table').forEach(function(table) {
     var wrapper = document.createElement('div');
@@ -56,5 +97,45 @@
     });
     block.appendChild(btn);
   });
+  // 읽기 진행률 + 맨 위로 버튼
+  (function () {
+    var bar = document.getElementById('reading-progress-bar');
+    var topBtn = document.getElementById('back-to-top');
+    function onScroll() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+      topBtn.classList.toggle('is-visible', h.scrollTop > 600);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  })();
+
+  // 목차: 모바일에서는 접어두고, 현재 읽는 섹션 강조
+  (function () {
+    var toc = document.getElementById('post-toc');
+    if (!toc) return;
+    if (window.matchMedia('(max-width: 1199px)').matches) toc.removeAttribute('open');
+    var links = {};
+    toc.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      links[decodeURIComponent(a.getAttribute('href').slice(1))] = a;
+    });
+    var heads = Array.prototype.filter.call(
+      document.querySelectorAll('.post-content h1[id], .post-content h2[id], .post-content h3[id]'),
+      function (h) { return links[h.id]; });
+    if (!heads.length || !('IntersectionObserver' in window)) return;
+    var current = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (current) current.classList.remove('is-active');
+          current = links[e.target.id];
+          current.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    heads.forEach(function (h) { io.observe(h); });
+  })();
 </script>
 {{ end }}

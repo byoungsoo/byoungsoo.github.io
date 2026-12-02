@@ -79,32 +79,39 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
+<!-- Font: Pretendard -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
 <!-- CSS -->
+{{ $v := "20261202-3" }}
 <link rel="stylesheet" href="/css/owl.carousel.css" />
 <link rel="stylesheet" href="/css/bootstrap.min.css" />
 <link rel="stylesheet" href="/css/font-awesome.min.css" />
 <link rel="stylesheet" href="/css/main.css" />
-<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/css/style.css?v={{ $v }}" />
 <link rel="stylesheet" href="/css/syntax.css" />
+<!-- Theme tokens + Typography -->
+<link rel="stylesheet" href="/css/theme.css?v={{ $v }}" />
 
 <!-- Navigation Style -->
-<link rel="stylesheet" href="/css/navigation-style.css" />
+<link rel="stylesheet" href="/css/navigation-style.css?v={{ $v }}" />
 <!-- Contact Style -->
-<link rel="stylesheet" href="/css/contact-style.css" />
+<link rel="stylesheet" href="/css/contact-style.css?v={{ $v }}" />
 <!-- Category Style -->
-<link rel="stylesheet" href="/css/category-style.css" />
+<link rel="stylesheet" href="/css/category-style.css?v={{ $v }}" />
 <!-- Tags Style -->
-<link rel="stylesheet" href="/css/tags-style.css" />
+<link rel="stylesheet" href="/css/tags-style.css?v={{ $v }}" />
 <!-- Footer Style -->
-<link rel="stylesheet" href="/css/footer-style.css" />
+<link rel="stylesheet" href="/css/footer-style.css?v={{ $v }}" />
 <!-- Home Style -->
-<link rel="stylesheet" href="/css/home-style.css" />
+<link rel="stylesheet" href="/css/home-style.css?v={{ $v }}" />
 <!-- Book Style -->
-<link rel="stylesheet" href="/css/book-style.css" />
+<link rel="stylesheet" href="/css/book-style.css?v={{ $v }}" />
 <!-- Post Style -->
-<link rel="stylesheet" href="/css/post-style.css" />
+<link rel="stylesheet" href="/css/post-style.css?v={{ $v }}" />
 <!-- Code Block Style -->
-<link rel="stylesheet" href="/css/codeblock-style.css" />
+<link rel="stylesheet" href="/css/codeblock-style.css?v={{ $v }}" />
 
 <!-- Js -->
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
